@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PumpTON Launchpad</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/sdk"></script>
+</head>
+<body>
+  <h2>🚀 Launch Your Meme Coin</h2>
+
+  <input id="name" placeholder="Token Name (e.g. PEPE)" />
+  <input id="symbol" placeholder="Symbol (e.g. PEP)" />
+  <input id="supply" type="number" placeholder="Total Supply (e.g. 1000000)" />
+
+  <h3>🖼️ Upload Token Image</h3>
+  <input type="file" id="imageUpload" accept="image/*" />
+
+  <h3>🔗 Add Contact Info</h3>
+  <input id="telegram" placeholder="Telegram Handle" />
+  <input id="twitter" placeholder="Twitter Handle" />
+  <input id="discord" placeholder="Discord Link" />
+  <input id="website" placeholder="Website URL" />
+
+  <button onclick="createToken()">Create Token</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

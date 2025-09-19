@@ -1,0 +1,57 @@
+Telegram.WebApp.ready();
+const tonConnect = new TonConnect();
+
+async function createToken() {
+  const name = document.getElementById("name").value;
+  const symbol = document.getElementById("symbol").value;
+  const supply = parseInt(document.getElementById("supply").value);
+  const telegram = document.getElementById("telegram").value;
+  const twitter = document.getElementById("twitter").value;
+  const discord = document.getElementById("discord").value;
+  const website = document.getElementById("website").value;
+  const imageFile = document.getElementById("imageUpload").files[0];
+
+  if (!name || !symbol || !supply || !imageFile) {
+    alert("Please fill in all fields and upload an image.");
+    return;
+  }
+
+  const imageUrl = "https://yourhost.com/images/" + imageFile.name; // Placeholder
+
+  const metadata = {
+    name, symbol, supply, imageUrl, telegram, twitter, discord, website
+  };
+
+  const payload = encodeCreateToken(metadata); // You’ll build this later
+
+  const tx = {
+    validUntil: Math.floor(Date.now() / 1000) + 600,
+    messages: [{
+      address: "EQC6...your_contract_address...AAA", // Replace with your contract
+      amount: "100000000", // 0.1 TON
+      payload
+    }]
+  };
+
+  try {
+    await tonConnect.sendTransaction(tx);
+    alert("Token creation request sent!");
+  } catch (err) {
+    alert("Transaction failed: " + err.message);
+  }
+}
+
+function encodeCreateToken(metadata) {
+  const payload = [
+    metadata.name,
+    metadata.symbol,
+    metadata.supply.toString(),
+    metadata.imageUrl,
+    metadata.telegram,
+    metadata.twitter,
+    metadata.discord,
+    metadata.website
+  ].join("|");
+
+  return "0x" + Buffer.from(payload).toString("hex");
+}
